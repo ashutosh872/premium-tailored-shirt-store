@@ -69,6 +69,17 @@ if ( ! empty( $fabrics ) ) :
 </section>
 <?php endif; ?>
 
+<section style="padding:48px 0; border-bottom:1px solid #E5E2DC; background:#FAF9F6;">
+    <div class="bs-container">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:24px; text-align:center;">
+            <div><strong>100% Egyptian Cotton</strong><p style="margin:6px 0 0; font-size:0.88rem; color:#5C5C5C;">Extra-long staple yarns milled for breathability.</p></div>
+            <div><strong>Tailored to Your Fit</strong><p style="margin:6px 0 0; font-size:0.88rem; color:#5C5C5C;">Cut individually to your saved measurement profile.</p></div>
+            <div><strong>7-Day Dispatch</strong><p style="margin:6px 0 0; font-size:0.88rem; color:#5C5C5C;">Handcrafted and shipped across India.</p></div>
+            <div><strong>Free Alterations</strong><p style="margin:6px 0 0; font-size:0.88rem; color:#5C5C5C;">Complimentary fit adjustments on your first order.</p></div>
+        </div>
+    </div>
+</section>
+
 <?php if ( class_exists( 'WooCommerce' ) ) : ?>
 <section style="padding:64px 0; background:#FFFFFF;">
     <div class="bs-container">
