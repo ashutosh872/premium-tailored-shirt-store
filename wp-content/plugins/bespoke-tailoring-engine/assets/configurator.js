@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', function () {
       measText = `Collar:${m_collar.value}, Chest:${m_chest.value}, Waist:${m_waist.value}, Shoulder:${m_shoulder.value}, Sleeve:${m_sleeve.value}, Length:${m_length.value}`;
     }
     const mono = monoText.value.trim()
-      ? `${monoText.value.trim()} (${document.getElementById('bte_mono_place').value}, ${document.getElementById('bte_mono_color').value})`
+      ? `${monoText.value.trim()} (${document.getElementById('bte_mono_style').value}, ${document.getElementById('bte_mono_place').value}, ${document.getElementById('bte_mono_color').value})`
       : '';
 
     const fd = new FormData();
@@ -75,10 +75,10 @@ document.addEventListener('DOMContentLoaded', function () {
     fd.append('fabric', getSelected('bte_fabric')?.value || '');
     fd.append('fit', getSelected('bte_fit')?.value || '');
     fd.append('sleeve', getSelected('bte_sleeve')?.value || '');
-    fd.append('collar', getSelected('bte_collar')?.value || '');
+    fd.append('collar', `${getSelected('bte_collar')?.value || ''} (${document.getElementById('bte_collar_stiffness').value})`);
     fd.append('cuff', getSelected('bte_cuff')?.value || '');
     fd.append('button', getSelected('bte_button')?.value || '');
-    fd.append('pocket', getSelected('bte_pocket')?.value || '');
+    fd.append('pocket', `${getSelected('bte_pocket')?.value || ''} · ${document.getElementById('bte_placket').value} · ${document.getElementById('bte_back_pleat').value} · ${document.getElementById('bte_bottom_cut').value}`);
     fd.append('monogram', mono);
     fd.append('size_mode', sizeMode);
     fd.append('measurements', measText);

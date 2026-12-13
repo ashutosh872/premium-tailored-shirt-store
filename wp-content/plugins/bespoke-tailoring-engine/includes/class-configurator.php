@@ -78,12 +78,43 @@ class BTE_Configurator {
                 <?php endforeach; ?>
 
                 <section class="bte-section">
-                    <h2>8. Monogram (Optional, +₹250)</h2>
+                    <h2>8. Placket, Back &amp; Bottom Cut</h2>
+                    <div class="bte-row">
+                        <select id="bte_placket">
+                            <option value="Regular Placket">Regular Placket</option>
+                            <option value="French Placket">French Placket</option>
+                            <option value="Concealed Placket">Concealed Placket</option>
+                        </select>
+                        <select id="bte_back_pleat">
+                            <option value="No Pleats">No Pleats</option>
+                            <option value="Box Pleats">Box Pleats</option>
+                            <option value="Side Pleats">Side Pleats</option>
+                            <option value="Darts">Tailored Darts</option>
+                        </select>
+                        <select id="bte_bottom_cut">
+                            <option value="Round">Round Hem</option>
+                            <option value="Straight with Slits">Straight with Slits</option>
+                            <option value="Straight without Slits">Straight without Slits</option>
+                        </select>
+                        <select id="bte_collar_stiffness">
+                            <option value="Stiff">Collar: Stiff</option>
+                            <option value="Soft">Collar: Soft</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="bte-section">
+                    <h2>9. Monogram (Optional, +₹250)</h2>
                     <div class="bte-row">
                         <input type="text" id="bte_mono_text" maxlength="4" placeholder="Initials (e.g. A.S)">
+                        <select id="bte_mono_style">
+                            <option value="Bold">Bold</option>
+                            <option value="Italic">Italic</option>
+                        </select>
                         <select id="bte_mono_place">
                             <option value="Left Cuff">Left Cuff</option>
                             <option value="Chest Pocket">Chest Pocket</option>
+                            <option value="Collar">Collar</option>
                             <option value="Placket">Placket</option>
                         </select>
                         <select id="bte_mono_color">
@@ -96,7 +127,7 @@ class BTE_Configurator {
                 </section>
 
                 <section class="bte-section">
-                    <h2>9. Fit &amp; Measurements</h2>
+                    <h2>10. Fit &amp; Measurements</h2>
                     <div class="bte-row" style="margin-bottom:12px;">
                         <label><input type="radio" name="bte_size_mode" value="Standard" checked> Standard Size</label>
                         <label><input type="radio" name="bte_size_mode" value="Custom"> Custom Measurements (inches)</label>
