@@ -29,6 +29,10 @@
             ?>
         </nav>
         <div class="bs-header-actions">
+            <form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" style="display:flex;gap:6px;">
+                <input type="search" name="s" placeholder="Search shirts..." value="<?php echo esc_attr( get_search_query() ); ?>" style="padding:6px 10px;border:1px solid #E5E2DC;border-radius:4px;font-size:0.85rem;">
+                <input type="hidden" name="post_type" value="product">
+            </form>
             <?php if ( class_exists( 'WooCommerce' ) ) : ?>
                 <a href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>">Account</a>
                 <a href="<?php echo esc_url( wc_get_cart_url() ); ?>" class="bs-btn bs-btn-outline" style="padding:8px 16px;">
