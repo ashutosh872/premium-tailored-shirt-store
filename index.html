@@ -3,40 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aurelia Bespoke — Custom-Tailored & Ready-Made Shirts</title>
+  <title>Aurelia Bespoke — Custom Tailored Shirts</title>
   <style>
-    :root { --bg:#FAF9F6; --ink:#1A1A1A; --accent:#B89B5E; --border:#E5E2DC; }
-    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
-    .container { max-width:960px; margin:0 auto; padding:48px 24px; }
-    h1, h2 { font-family: Georgia, serif; font-weight:500; }
-    .hero { background:#fff; border:1px solid var(--border); border-radius:8px; padding:40px; margin-bottom:32px; }
-    .btn { display:inline-block; background:var(--ink); color:#fff; padding:12px 24px; border-radius:6px; text-decoration:none; margin-right:12px; margin-top:12px; }
-    .btn:hover { background:var(--accent); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:20px; }
-    .card { background:#fff; border:1px solid var(--border); border-radius:8px; padding:20px; }
+    :root { --bg:#FFFFFF; --muted:#F7F7F7; --cream:#FAF6F0; --ink:#151515; --dim:#5B5B5B; --line:rgba(91,91,91,0.15); }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+    a { color:inherit; text-decoration:none; }
+    .header { position:sticky; top:0; z-index:50; background:#fff; border-bottom:1px solid var(--line); height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 24px; }
+    .logo { font-weight:600; letter-spacing:0.14em; font-size:1.05rem; }
+    .nav { display:flex; gap:20px; font-size:0.85rem; }
+    .cat-strip { display:flex; justify-content:center; gap:20px; padding:16px 24px; overflow-x:auto; }
+    .cat-tile { display:flex; flex-direction:column; align-items:center; gap:6px; min-width:84px; font-size:0.78rem; }
+    .cat-tile img { width:76px; height:76px; border-radius:50%; object-fit:cover; border:1px solid var(--line); }
+    .hero-split { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; padding:0 24px 32px; max-width:1440px; margin:0 auto; }
+    .hero-card { position:relative; aspect-ratio:358/249; border-radius:4px; overflow:hidden; display:flex; flex-direction:column; justify-content:center; align-items:center; color:#fff; background-size:cover; background-position:center; }
+    .hero-card::before { content:""; position:absolute; inset:0; background:rgba(0,0,0,0.36); }
+    .hero-card > * { position:relative; z-index:1; }
+    .hero-card h2 { font-weight:400; font-size:clamp(1.6rem,2.8vw,2.4rem); margin:0 0 10px; }
+    .sec { max-width:1440px; margin:0 auto; padding:32px 24px; }
+    .tabs { display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+    .tab { border:1px solid #D9D9D9; border-radius:999px; padding:6px 16px; font-size:0.75rem; background:#fff; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .rail { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .pcard-img { position:relative; aspect-ratio:3/4; background:var(--muted); overflow:hidden; margin-bottom:10px; }
+    .pcard-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .badge { position:absolute; top:10px; left:10px; background:#fff; padding:3px 8px; font-size:0.7rem; }
+    .split-banner { display:grid; grid-template-columns:1fr 1fr; min-height:420px; margin:32px 0; }
+    .split-left { background:var(--cream); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:48px 32px; }
+    .pill-btn { border:1px solid var(--ink); border-radius:999px; padding:10px 26px; font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase; }
+    .footer { background:var(--ink); color:#fff; padding:56px 24px 32px; }
+    @media (max-width:900px) { .hero-split, .split-banner { grid-template-columns:1fr; } .rail { grid-template-columns:repeat(2,1fr); } }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="hero">
-      <h1>Aurelia Bespoke</h1>
-      <p><strong>Custom-Tailored &amp; Ready-Made Men's Shirt E-Commerce Platform</strong> (WordPress + WooCommerce + Custom Tailoring Engine + Razorpay Test Mode + Shiprocket).</p>
-      <a class="btn" href="https://github.com/ashutosh872/premium-tailored-shirt-store">View GitHub Repository</a>
+  <header class="header">
+    <a href="#" class="logo">AURELIA BESPOKE</a>
+    <nav class="nav">
+      <a href="#new-releases">New Releases</a>
+      <a href="#custom-made">Custom Made</a>
+      <a href="https://github.com/ashutosh872/premium-tailored-shirt-store">GitHub Repo</a>
+    </nav>
+  </header>
+
+  <section class="cat-strip">
+    <a href="#new-releases" class="cat-tile"><img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=200&q=80" alt="Shirts"><span>Shirts</span></a>
+    <a href="#custom-made" class="cat-tile"><img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=200&q=80" alt="Custom Made"><span>Custom Made</span></a>
+    <a href="#new-releases" class="cat-tile"><img src="https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=200&q=80" alt="White Edit"><span>White Edit</span></a>
+    <a href="#new-releases" class="cat-tile"><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=200&q=80" alt="Oxford"><span>Oxford</span></a>
+    <a href="#new-releases" class="cat-tile"><img src="https://images.unsplash.com/photo-1589310243389-96a5483213a8?auto=format&fit=crop&w=200&q=80" alt="Linen"><span>Linen</span></a>
+  </section>
+
+  <section class="hero-split">
+    <a href="#new-releases" class="hero-card" style="background-image:url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1200&q=80');">
+      <h2>The Winter Edit</h2>
+      <span style="text-decoration:underline;font-size:0.78rem;letter-spacing:0.1em;">EXPLORE COLLECTION</span>
+    </a>
+    <a href="#custom-made" class="hero-card" style="background-image:url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80');">
+      <h2>Tailored To Measure</h2>
+      <span style="text-decoration:underline;font-size:0.78rem;letter-spacing:0.1em;">DESIGN YOUR SHIRT</span>
+    </a>
+  </section>
+
+  <section class="sec" id="new-releases">
+    <h2 style="font-weight:400;margin:0 0 14px;">New Releases</h2>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-f="all">ALL</button>
+      <button class="tab" data-f="poplin">POPLIN</button>
+      <button class="tab" data-f="oxford">OXFORD</button>
+      <button class="tab" data-f="linen">LINEN</button>
     </div>
-    <div class="grid">
-      <div class="card">
-        <h2>Custom Tailoring Engine</h2>
-        <p>Fabric swatches, Fit, Sleeves, Collar, Cuffs, Buttons, Pocket, Monogram, and Standard/Custom Measurements with live pricing and WooCommerce order snapshots.</p>
-      </div>
-      <div class="card">
-        <h2>Non-Technical Admin Studio</h2>
-        <p>Manage fabrics, tailoring options, customer measurement profiles, Shiprocket settings, and Gutenberg visual pages without touching code.</p>
-      </div>
-      <div class="card">
-        <h2>Note on Live PHP/WooCommerce</h2>
-        <p>GitHub Pages hosts static HTML/CSS/JS only. Run locally on <code>http://localhost:8080</code> or deploy to PHP/MySQL hosting using <code>docker/docker-compose.yml</code>.</p>
-      </div>
+    <div class="rail" id="rail">
+      <div class="pcard" data-w="poplin"><div class="pcard-img"><span class="badge">New</span><img src="https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=600&q=80" alt="Giza Crisp White"></div><div>Giza Cotton Crisp White</div><div><strong>₹ 2,999</strong></div></div>
+      <div class="pcard" data-w="oxford"><div class="pcard-img"><span class="badge">New</span><img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80" alt="Sky Blue Oxford"></div><div>Sky Blue Royal Oxford</div><div><strong>₹ 2,799</strong></div></div>
+      <div class="pcard" data-w="poplin"><div class="pcard-img"><span class="badge">New</span><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80" alt="Charcoal Stripe"></div><div>Bengaluru Charcoal Stripe</div><div><strong>₹ 2,899</strong></div></div>
+      <div class="pcard" data-w="linen"><div class="pcard-img"><span class="badge">New</span><img src="https://images.unsplash.com/photo-1589310243389-96a5483213a8?auto=format&fit=crop&w=600&q=80" alt="Amalfi Linen"></div><div>Amalfi Ivory Linen</div><div><strong>₹ 3,499</strong></div></div>
     </div>
-  </div>
+  </section>
+
+  <section class="split-banner" id="custom-made">
+    <div class="split-left">
+      <span style="font-size:0.75rem;letter-spacing:0.14em;color:var(--dim);margin-bottom:10px;">CUSTOM MADE</span>
+      <h2 style="font-family:Georgia,serif;font-weight:400;font-size:2rem;margin:0 0 20px;max-width:420px;">“Crafted to Your Exact Measure, Stitch by Stitch”</h2>
+      <a href="https://github.com/ashutosh872/premium-tailored-shirt-store" class="pill-btn">VIEW WORDPRESS &amp; WOOCOMMERCE SOURCE</a>
+    </div>
+    <div style="background:url('https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&q=80') center/cover;min-height:320px;"></div>
+  </section>
+
+  <footer class="footer">
+    <div style="max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <div style="font-weight:600;letter-spacing:0.14em;">AURELIA BESPOKE</div>
+      <div style="color:#979797;font-size:0.85rem;">Static Client Preview on GitHub Pages &middot; Full WordPress + WooCommerce runs on PHP/MySQL hosting</div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('#tabs .tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.f;
+        document.querySelectorAll('#tabs .tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('#rail .pcard').forEach(c => {
+          c.style.display = (f === 'all' || c.dataset.w === f) ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
 </body>
 </html>
