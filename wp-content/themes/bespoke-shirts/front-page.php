@@ -1,98 +1,135 @@
 <?php get_header(); ?>
 
-<div style="background:#1A1A1A; color:#FAF9F6; text-align:center; padding:8px 16px; font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase;">
-    Complimentary Alterations &middot; Free Shipping Across India &middot; Custom-Made in 7 Days
-</div>
-
-<section style="position:relative; background: linear-gradient(rgba(20,20,20,0.48), rgba(20,20,20,0.62)), url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; color:#FAF9F6; padding:120px 24px; text-align:center;">
-    <div class="bs-container" style="max-width:820px;">
-        <p style="text-transform:uppercase; letter-spacing:0.2em; font-size:0.82rem; color:#E8D5B5; margin-bottom:14px;">The Custom Shirt Makers</p>
-        <h1 style="color:#FFFFFF; font-size:clamp(2.4rem, 5vw, 3.8rem); line-height:1.12; margin:0 0 18px;">A Shirt Made Only For You</h1>
-        <p style="font-size:1.1rem; color:#EFECE6; margin:0 0 34px;">Choose from 100+ Egyptian Giza cotton, Italian linen, and Japanese oxford fabrics. Tailored to your exact measurements.</p>
-        <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
-            <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-btn" style="background:#FFFFFF; border-color:#FFFFFF; color:#1A1A1A; font-weight:600;">Design Your Shirt</a>
-            <a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>" class="bs-btn bs-btn-outline" style="border-color:#FFFFFF; color:#FFFFFF;">Shop Ready-Made</a>
-        </div>
-    </div>
+<!-- 1. Circular Category Strip -->
+<section class="bs-cat-strip">
+    <?php
+    $cats = [
+        [ 'Shirts', '/shop/', 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=240&q=80' ],
+        [ 'Custom Made', '/custom-tailoring/', 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=240&q=80' ],
+        [ 'White Edit', '/custom-tailoring/', 'https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=240&q=80' ],
+        [ 'Oxford', '/custom-tailoring/', 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=240&q=80' ],
+        [ 'Linen', '/custom-tailoring/', 'https://images.unsplash.com/photo-1589310243389-96a5483213a8?auto=format&fit=crop&w=240&q=80' ],
+        [ 'Workwear', '/shop/', 'https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=240&q=80' ],
+        [ 'Fit Guide', '/measurement-guide/', 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=240&q=80' ],
+        [ 'Track Order', '/order-tracking/', 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=240&q=80' ],
+    ];
+    foreach ( $cats as $c ) : ?>
+        <a href="<?php echo esc_url( home_url( $c[1] ) ); ?>" class="bs-cat-tile">
+            <img src="<?php echo esc_url( $c[2] ); ?>" alt="<?php echo esc_attr( $c[0] ); ?>">
+            <span><?php echo esc_html( $c[0] ); ?></span>
+        </a>
+    <?php endforeach; ?>
 </section>
 
-<section style="padding:56px 0; border-bottom:1px solid #E5E2DC; background:#FFFFFF;">
-    <div class="bs-container">
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px;">
-            <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" style="position:relative; display:block; height:320px; border-radius:6px; overflow:hidden; background:linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80') center/cover;">
-                <div style="position:absolute; bottom:24px; left:24px; color:#fff;">
-                    <span style="font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:#E8D5B5;">Collection</span>
-                    <h3 style="color:#fff; margin:4px 0 0; font-size:1.5rem;">The White Shirt Edit</h3>
-                </div>
-            </a>
-            <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" style="position:relative; display:block; height:320px; border-radius:6px; overflow:hidden; background:linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=900&q=80') center/cover;">
-                <div style="position:absolute; bottom:24px; left:24px; color:#fff;">
-                    <span style="font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:#E8D5B5;">Bespoke</span>
-                    <h3 style="color:#fff; margin:4px 0 0; font-size:1.5rem;">Workwear &amp; Poplin</h3>
-                </div>
-            </a>
-            <a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>" style="position:relative; display:block; height:320px; border-radius:6px; overflow:hidden; background:linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=80') center/cover;">
-                <div style="position:absolute; bottom:24px; left:24px; color:#fff;">
-                    <span style="font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:#E8D5B5;">Ready-To-Wear</span>
-                    <h3 style="color:#fff; margin:4px 0 0; font-size:1.5rem;">Linen &amp; Weekend</h3>
-                </div>
-            </a>
-        </div>
-    </div>
+<!-- 2. 2-Column Split Hero -->
+<section class="bs-hero-split">
+    <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-hero-card" style="background-image:url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1200&q=80');">
+        <h2>The Winter Edit</h2>
+        <span class="bs-hero-link">EXPLORE COLLECTION</span>
+    </a>
+    <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-hero-card" style="background-image:url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80');">
+        <h2>Tailored To Measure</h2>
+        <span class="bs-hero-link">DESIGN YOUR SHIRT</span>
+    </a>
 </section>
 
+<!-- 3. New Releases Carousel Grid -->
 <?php
 global $wpdb;
-$fabrics = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}bespoke_fabrics WHERE active = 1 ORDER BY id ASC LIMIT 6" );
-if ( ! empty( $fabrics ) ) :
+$fabrics = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}bespoke_fabrics WHERE active = 1 ORDER BY id ASC LIMIT 4" );
+$shirt_imgs = [
+    'https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=600&q=80',
+];
 ?>
-<section style="padding:64px 0; border-bottom:1px solid #E5E2DC;">
-    <div class="bs-container">
-        <div style="display:flex; justify-content:space-between; align-items:end; margin-bottom:28px; flex-wrap:wrap; gap:12px;">
-            <div>
-                <h2 style="margin:0 0 6px; font-size:2rem;">Signature Fabrics</h2>
-                <p style="margin:0; color:#5C5C5C;">Select a fabric to customize collar, cuffs, buttons, monogram &amp; fit.</p>
-            </div>
-            <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" style="color:#B89B5E; font-weight:600;">Open Tailoring Studio →</a>
-        </div>
-        <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:20px;">
-            <?php foreach ( $fabrics as $f ) : ?>
-                <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" style="display:block; background:#fff; border:1px solid #E5E2DC; border-radius:6px; padding:16px;">
-                    <div style="height:110px; border-radius:4px; border:1px solid #E5E2DC; background:<?php echo esc_attr( $f->color_hex ); ?>; margin-bottom:12px;"></div>
-                    <strong style="display:block; margin-bottom:4px;"><?php echo esc_html( $f->name ); ?></strong>
-                    <span style="display:block; font-size:0.85rem; color:#5C5C5C; margin-bottom:6px;"><?php echo esc_html( $f->weave . ' · ' . $f->pattern ); ?></span>
-                    <span style="color:#B89B5E; font-weight:600;">₹<?php echo esc_html( number_format( (float) $f->price, 0 ) ); ?></span>
-                </a>
-            <?php endforeach; ?>
-        </div>
+<section class="bs-sec">
+    <div class="bs-sec-head">
+        <h2 class="bs-sec-title">New Releases<sup>185</sup></h2>
+        <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-pill-btn">VIEW ALL</a>
     </div>
-</section>
-<?php endif; ?>
-
-<section style="padding:48px 0; border-bottom:1px solid #E5E2DC; background:#FAF9F6;">
-    <div class="bs-container">
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:24px; text-align:center;">
-            <div><strong>100% Egyptian Cotton</strong><p style="margin:6px 0 0; font-size:0.88rem; color:#5C5C5C;">Extra-long staple yarns milled for breathability.</p></div>
-            <div><strong>Tailored to Your Fit</strong><p style="margin:6px 0 0; font-size:0.88rem; color:#5C5C5C;">Cut individually to your saved measurement profile.</p></div>
-            <div><strong>7-Day Dispatch</strong><p style="margin:6px 0 0; font-size:0.88rem; color:#5C5C5C;">Handcrafted and shipped across India.</p></div>
-            <div><strong>Free Alterations</strong><p style="margin:6px 0 0; font-size:0.88rem; color:#5C5C5C;">Complimentary fit adjustments on your first order.</p></div>
-        </div>
+    <div class="bs-tabs">
+        <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-tab active">ALL</a>
+        <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-tab">SHIRTS</a>
+        <a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>" class="bs-tab">READY-MADE</a>
+        <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-tab">LINEN</a>
+    </div>
+    <div class="bs-rail">
+        <?php foreach ( $fabrics as $i => $f ) : ?>
+            <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-pcard">
+                <div class="bs-pcard-img">
+                    <span class="bs-badge-new">New</span>
+                    <img src="<?php echo esc_url( $shirt_imgs[ $i % count( $shirt_imgs ) ] ); ?>" alt="<?php echo esc_attr( $f->name ); ?>">
+                </div>
+                <div class="bs-pcard-title"><?php echo esc_html( $f->name ); ?></div>
+                <div class="bs-pcard-price">₹ <?php echo esc_html( number_format( (float) $f->price, 0 ) ); ?></div>
+                <div class="bs-swatches">
+                    <span style="background:<?php echo esc_attr( $f->color_hex ); ?>;"></span>
+                    <span style="background:#1E2A3A;"></span>
+                    <span style="background:#EDE7D9;"></span>
+                </div>
+            </a>
+        <?php endforeach; ?>
     </div>
 </section>
 
-<?php if ( class_exists( 'WooCommerce' ) ) : ?>
-<section style="padding:64px 0; background:#FFFFFF;">
-    <div class="bs-container">
-        <div style="display:flex; justify-content:space-between; align-items:end; margin-bottom:28px; flex-wrap:wrap; gap:12px;">
-            <div>
-                <h2 style="margin:0 0 6px; font-size:2rem;">Ready-Made Collection</h2>
-                <p style="margin:0; color:#5C5C5C;">Precision-cut shirts ready for immediate dispatch.</p>
-            </div>
-            <a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>" style="color:#B89B5E; font-weight:600;">View All Shirts →</a>
-        </div>
-        <?php echo do_shortcode( '[products limit="3" columns="3"]' ); ?>
+<!-- 4. Custom Made 50/50 Split Banner -->
+<section class="bs-split-banner">
+    <div class="bs-split-left">
+        <span style="font-size:0.75rem;letter-spacing:0.14em;color:#5B5B5B;margin-bottom:12px;">CUSTOM MADE</span>
+        <h2 style="font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:400;margin:0 0 22px;max-width:420px;">“Crafted to Your Exact Measure, Stitch by Stitch”</h2>
+        <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-pill-btn" style="padding:12px 32px;margin-bottom:18px;">SHOP CUSTOM MADE</a>
+        <span style="font-size:0.85rem;color:#5B5B5B;">50,000+ Loyal Customers</span>
+    </div>
+    <div class="bs-split-right" style="background-image:url('https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&q=80');"></div>
+</section>
+
+<!-- 5. The Best Bits Bento Grid -->
+<section class="bs-sec">
+    <h2 class="bs-sec-title" style="margin-bottom:18px;">The Best Bits</h2>
+    <div class="bs-bento-r1">
+        <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-bento-card" style="background-image:url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=80');">
+            <div><small style="letter-spacing:0.12em;">BESPOKE</small><h3 style="color:#fff;margin:4px 0 0;">From Collar to Cuff &rarr;</h3></div>
+        </a>
+        <a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>" class="bs-bento-card" style="background-image:url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=80');">
+            <div><small style="letter-spacing:0.12em;">COLLECTION</small><h3 style="color:#fff;margin:4px 0 0;">The Executive Wardrobe &rarr;</h3></div>
+        </a>
+    </div>
+    <div class="bs-bento-r2">
+        <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-bento-card" style="background-image:url('https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80');">
+            <div><small style="letter-spacing:0.12em;">EDIT</small><h3 style="color:#fff;margin:4px 0 0;">The Best Dressed Guest &rarr;</h3></div>
+        </a>
+        <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-bento-card" style="background-image:url('https://images.unsplash.com/photo-1589310243389-96a5483213a8?auto=format&fit=crop&w=900&q=80');">
+            <div><small style="letter-spacing:0.12em;">LIMITED EDITION</small><h3 style="color:#fff;margin:4px 0 0;">Egyptian Giza Poplin &rarr;</h3></div>
+        </a>
+        <a href="<?php echo esc_url( home_url( '/measurement-guide/' ) ); ?>" class="bs-bento-card" style="background-image:url('https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=700&q=80');">
+            <div><small style="letter-spacing:0.12em;">FIT GUIDE</small><h3 style="color:#fff;margin:4px 0 0;">5 Common Fit Mistakes &rarr;</h3></div>
+        </a>
     </div>
 </section>
-<?php endif; ?>
+
+<!-- 6. 4-Column Trust Metrics & Reviews -->
+<section class="bs-stats-bar">
+    <div class="bs-stat"><strong>4.8 &#9733;</strong><span>2k+ Google Ratings</span></div>
+    <div class="bs-stat"><strong>150+</strong><span>Cities Shipped</span></div>
+    <div class="bs-stat"><strong>2 Million+</strong><span>Garments Produced</span></div>
+    <div class="bs-stat"><strong>100%</strong><span>Fit Guarantee</span></div>
+</section>
+
+<section class="bs-reviews">
+    <div class="bs-review-card">
+        <div><div style="color:#F1C40F;margin-bottom:10px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p style="margin:0;">“The Giza cotton poplin and custom collar fit are unmatched. My saved profile made reordering effortless.”</p></div>
+        <strong>Aarav Mehta</strong>
+    </div>
+    <div class="bs-review-card">
+        <div><div style="color:#F1C40F;margin-bottom:10px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p style="margin:0;">“Ordered a French cuff white shirt with cuff monogram for my wedding—arrived in 6 days, spot-on fit.”</p></div>
+        <strong>Rohan Kapoor</strong>
+    </div>
+    <div class="bs-review-card">
+        <div><div style="color:#F1C40F;margin-bottom:10px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p style="margin:0;">“Clean studio experience and breathable Italian linen. Best custom shirt experience online.”</p></div>
+        <strong>Vikram Nair</strong>
+    </div>
+</section>
 
 <?php get_footer(); ?>
