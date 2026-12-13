@@ -1,160 +1,83 @@
 <?php get_header(); ?>
 
-<!-- 1. Circular Category Strip -->
-<section class="bs-cat-strip">
-    <?php
-    $cats = [
-        [ 'Shirts', '/shop/', 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=240&q=80' ],
-        [ 'Custom Made', '/custom-tailoring/', 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=240&q=80' ],
-        [ 'White Edit', '/custom-tailoring/', 'https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=240&q=80' ],
-        [ 'Oxford', '/custom-tailoring/', 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=240&q=80' ],
-        [ 'Linen', '/custom-tailoring/', 'https://images.unsplash.com/photo-1589310243389-96a5483213a8?auto=format&fit=crop&w=240&q=80' ],
-        [ 'Workwear', '/shop/', 'https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=240&q=80' ],
-        [ 'Fit Guide', '/measurement-guide/', 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=240&q=80' ],
-        [ 'Track Order', '/order-tracking/', 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=240&q=80' ],
-    ];
-    foreach ( $cats as $c ) : ?>
-        <a href="<?php echo esc_url( home_url( $c[1] ) ); ?>" class="bs-cat-tile">
-            <img src="<?php echo esc_url( $c[2] ); ?>" alt="<?php echo esc_attr( $c[0] ); ?>">
-            <span><?php echo esc_html( $c[0] ); ?></span>
-        </a>
-    <?php endforeach; ?>
-</section>
-
-<!-- 2. 2-Column Split Hero -->
-<section class="bs-hero-split">
-    <a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>" class="bs-hero-card" style="background-image:url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1200&q=80');">
-        <h2>The Winter Edit</h2>
-        <span class="bs-hero-link">EXPLORE COLLECTION</span>
-    </a>
-    <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-hero-card" style="background-image:url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80');">
-        <h2>Tailored To Measure</h2>
-        <span class="bs-hero-link">DESIGN YOUR SHIRT</span>
-    </a>
-</section>
-
-<!-- 3. New Releases Carousel Grid -->
-<?php
-global $wpdb;
-$fabrics = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}bespoke_fabrics WHERE active = 1 ORDER BY id ASC" );
-$shirt_imgs = [
-    'https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=600&q=80',
-    'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80',
-    'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80',
-    'https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=600&q=80',
-    'https://images.unsplash.com/photo-1589310243389-96a5483213a8?auto=format&fit=crop&w=600&q=80',
-    'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80',
-];
-?>
-<section class="bs-sec">
-    <div class="bs-sec-head">
-        <h2 class="bs-sec-title">New Releases<sup><?php echo count( $fabrics ); ?></sup></h2>
-        <a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>" class="bs-pill-btn">VIEW ALL</a>
-    </div>
-    <div class="bs-tabs" id="bs-nr-tabs">
-        <button type="button" class="bs-tab active" data-filter="all" style="background:var(--color-ink);color:#fff;cursor:pointer;">ALL</button>
-        <button type="button" class="bs-tab" data-filter="poplin" style="background:#fff;cursor:pointer;">POPLIN</button>
-        <button type="button" class="bs-tab" data-filter="oxford" style="background:#fff;cursor:pointer;">OXFORD</button>
-        <button type="button" class="bs-tab" data-filter="twill" style="background:#fff;cursor:pointer;">TWILL</button>
-        <button type="button" class="bs-tab" data-filter="linen" style="background:#fff;cursor:pointer;">LINEN</button>
-    </div>
-    <div class="bs-rail" id="bs-nr-rail">
-        <?php foreach ( $fabrics as $i => $f ) : ?>
-            <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-pcard" data-weave="<?php echo esc_attr( strtolower( $f->weave ) ); ?>">
-                <div class="bs-pcard-img">
-                    <span class="bs-badge-new">New</span>
-                    <img src="<?php echo esc_url( $shirt_imgs[ $i % count( $shirt_imgs ) ] ); ?>" alt="<?php echo esc_attr( $f->name ); ?>">
-                </div>
-                <div class="bs-pcard-title"><?php echo esc_html( $f->name ); ?></div>
-                <div class="bs-pcard-price">₹ <?php echo esc_html( number_format( (float) $f->price, 0 ) ); ?></div>
-                <div class="bs-swatches">
-                    <span style="background:<?php echo esc_attr( $f->color_hex ); ?>;"></span>
-                    <span style="background:#1E2A3A;"></span>
-                    <span style="background:#EDE7D9;"></span>
-                </div>
-            </a>
-        <?php endforeach; ?>
-    </div>
-</section>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const tabs = document.querySelectorAll('#bs-nr-tabs .bs-tab');
-  const cards = document.querySelectorAll('#bs-nr-rail .bs-pcard');
-  tabs.forEach(tab => {
-    tab.addEventListener('click', function() {
-      const f = this.dataset.filter;
-      tabs.forEach(t => {
-        t.classList.remove('active');
-        t.style.background = '#fff';
-        t.style.color = '#151515';
-      });
-      this.classList.add('active');
-      this.style.background = '#151515';
-      this.style.color = '#fff';
-      cards.forEach(c => {
-        c.style.display = (f === 'all' || c.dataset.weave === f) ? 'flex' : 'none';
-      });
-    });
-  });
-});
-</script>
-
-<!-- 4. Custom Made 50/50 Split Banner -->
-<section class="bs-split-banner">
-    <div class="bs-split-left">
-        <span style="font-size:0.75rem;letter-spacing:0.14em;color:#5B5B5B;margin-bottom:12px;">CUSTOM MADE</span>
-        <h2 style="font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:400;margin:0 0 22px;max-width:420px;">“Crafted to Your Exact Measure, Stitch by Stitch”</h2>
-        <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-pill-btn" style="padding:12px 32px;margin-bottom:18px;">SHOP CUSTOM MADE</a>
-        <span style="font-size:0.85rem;color:#5B5B5B;">50,000+ Loyal Customers</span>
-    </div>
-    <div class="bs-split-right" style="background-image:url('https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&q=80');"></div>
-</section>
-
-<!-- 5. The Best Bits Bento Grid -->
-<section class="bs-sec">
-    <h2 class="bs-sec-title" style="margin-bottom:18px;">The Best Bits</h2>
-    <div class="bs-bento-r1">
-        <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-bento-card" style="background-image:url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=80');">
-            <div><small style="letter-spacing:0.12em;">BESPOKE</small><h3 style="color:#fff;margin:4px 0 0;">From Collar to Cuff &rarr;</h3></div>
-        </a>
-        <a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>" class="bs-bento-card" style="background-image:url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=80');">
-            <div><small style="letter-spacing:0.12em;">COLLECTION</small><h3 style="color:#fff;margin:4px 0 0;">The Executive Wardrobe &rarr;</h3></div>
-        </a>
-    </div>
-    <div class="bs-bento-r2">
-        <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-bento-card" style="background-image:url('https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80');">
-            <div><small style="letter-spacing:0.12em;">EDIT</small><h3 style="color:#fff;margin:4px 0 0;">The Best Dressed Guest &rarr;</h3></div>
-        </a>
-        <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-bento-card" style="background-image:url('https://images.unsplash.com/photo-1589310243389-96a5483213a8?auto=format&fit=crop&w=900&q=80');">
-            <div><small style="letter-spacing:0.12em;">LIMITED EDITION</small><h3 style="color:#fff;margin:4px 0 0;">Egyptian Giza Poplin &rarr;</h3></div>
-        </a>
-        <a href="<?php echo esc_url( home_url( '/measurement-guide/' ) ); ?>" class="bs-bento-card" style="background-image:url('https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=700&q=80');">
-            <div><small style="letter-spacing:0.12em;">FIT GUIDE</small><h3 style="color:#fff;margin:4px 0 0;">5 Common Fit Mistakes &rarr;</h3></div>
-        </a>
+<!-- Full-bleed Editorial Hero -->
+<section style="position:relative;min-height:560px;display:flex;align-items:center;justify-content:center;text-align:center;color:#FFFFFF;background:linear-gradient(rgba(17,17,17,0.48),rgba(17,17,17,0.52)),url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;padding:64px 24px;">
+    <div style="max-width:760px;">
+        <div style="font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:#E5E5E5;margin-bottom:14px;">The Custom Shirt Makers</div>
+        <h1 style="font-family:var(--font-serif);font-size:clamp(2.5rem,5vw,4rem);margin:0 0 18px;line-height:1.08;color:#FFFFFF;font-weight:500;">A Shirt Made Only For You</h1>
+        <p style="font-size:1rem;color:#F6F5F3;margin:0 0 32px;">Tailored to your exact measurements from extra-long staple Egyptian Giza cotton, pure European linen, and Japanese oxford weaves.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+            <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" style="display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#111111;border:1px solid #FFFFFF;padding:13px 28px;font-size:0.75rem;font-weight:500;text-transform:uppercase;letter-spacing:0.12em;">Customise a Shirt</a>
+            <a href="<?php echo esc_url( home_url( '/measurement-guide/' ) ); ?>" style="display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#FFFFFF;border:1px solid #FFFFFF;padding:13px 28px;font-size:0.75rem;font-weight:500;text-transform:uppercase;letter-spacing:0.12em;">Book a Home Visit</a>
+        </div>
     </div>
 </section>
 
-<!-- 6. 4-Column Trust Metrics & Reviews -->
-<section class="bs-stats-bar">
-    <div class="bs-stat"><strong>4.8 &#9733;</strong><span>2k+ Google Ratings</span></div>
-    <div class="bs-stat"><strong>150+</strong><span>Cities Shipped</span></div>
-    <div class="bs-stat"><strong>2 Million+</strong><span>Garments Produced</span></div>
-    <div class="bs-stat"><strong>100%</strong><span>Fit Guarantee</span></div>
+<!-- How Custom Works 3-Step Strip -->
+<section style="background:#F6F5F3;padding:48px 0;border-bottom:1px solid #E5E5E5;">
+    <div style="max-width:1440px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+        <div style="background:#FFFFFF;border:1px solid #E5E5E5;padding:28px;">
+            <div style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:#A68A64;margin-bottom:8px;">01. Choose Your Fabric</div>
+            <h3 style="font-family:var(--font-serif);font-size:1.4rem;margin:0 0 8px;">Milled for Longevity</h3>
+            <p style="font-size:0.88rem;color:#666666;margin:0;">Filter by weave, thread count, GSM weight, and occasion across our curated mills.</p>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #E5E5E5;padding:28px;">
+            <div style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:#A68A64;margin-bottom:8px;">02. Customise Every Detail</div>
+            <h3 style="font-family:var(--font-serif);font-size:1.4rem;margin:0 0 8px;">Collar, Cuff &amp; Monogram</h3>
+            <p style="font-size:0.88rem;color:#666666;margin:0;">Preview your collar, cuff, placket, pocket, and custom monogram in real time.</p>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #E5E5E5;padding:28px;">
+            <div style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:#A68A64;margin-bottom:8px;">03. Fit Smart Sizing</div>
+            <h3 style="font-family:var(--font-serif);font-size:1.4rem;margin:0 0 8px;">Precision Without Tape</h3>
+            <p style="font-size:0.88rem;color:#666666;margin:0;">Save your Fit Smart profile in 30 seconds or book a master stylist visit.</p>
+        </div>
+    </div>
 </section>
 
-<section class="bs-reviews">
-    <div class="bs-review-card">
-        <div><div style="color:#F1C40F;margin-bottom:10px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p style="margin:0;">“The Giza cotton poplin and custom collar fit are unmatched. My saved profile made reordering effortless.”</p></div>
-        <strong>Aarav Mehta</strong>
+<!-- Curated Fabric Collections -->
+<section style="padding:64px 0;">
+    <div style="max-width:1440px;margin:0 auto;padding:0 24px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;">
+            <div>
+                <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#666666;margin-bottom:6px;">Curated Mills</div>
+                <h2 style="font-family:var(--font-serif);font-size:2.1rem;margin:0;font-weight:500;">Fabric Collections</h2>
+            </div>
+            <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" style="font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;border-bottom:1px solid #111111;padding-bottom:3px;">View All Fabrics</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+            <?php
+            $cols = [
+                [ 'Egyptian Cotton', '120/2 Ply Giza Poplin', '/custom-tailoring/', 'https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=800&q=80' ],
+                [ 'Pure Linens', 'European Flax Weaves', '/custom-tailoring/', 'https://images.unsplash.com/photo-1589310243389-96a5483213a8?auto=format&fit=crop&w=800&q=80' ],
+                [ 'Everyday Oxfords', 'Textured Basketweave', '/shop/', 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80' ],
+                [ 'Signature Herringbone', 'Evening & Formal Twills', '/shop/', 'https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80' ],
+            ];
+            foreach ( $cols as $c ) : ?>
+                <a href="<?php echo esc_url( home_url( $c[2] ) ); ?>" style="border:1px solid #E5E5E5;display:block;background:#FFFFFF;">
+                    <div style="aspect-ratio:3/4;overflow:hidden;background:#F6F5F3;">
+                        <img src="<?php echo esc_url( $c[3] ); ?>" alt="<?php echo esc_attr( $c[0] ); ?>" style="width:100%;height:100%;object-fit:cover;display:block;">
+                    </div>
+                    <div style="padding:16px;">
+                        <div style="font-family:var(--font-serif);font-size:1.25rem;margin-bottom:4px;"><?php echo esc_html( $c[0] ); ?></div>
+                        <div style="font-size:0.82rem;color:#666666;"><?php echo esc_html( $c[1] ); ?></div>
+                    </div>
+                </a>
+            <?php endforeach; ?>
+        </div>
     </div>
-    <div class="bs-review-card">
-        <div><div style="color:#F1C40F;margin-bottom:10px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p style="margin:0;">“Ordered a French cuff white shirt with cuff monogram for my wedding—arrived in 6 days, spot-on fit.”</p></div>
-        <strong>Rohan Kapoor</strong>
+</section>
+
+<!-- Omnichannel Split Banner -->
+<section style="display:grid;grid-template-columns:1fr 1fr;min-height:440px;border-top:1px solid #E5E5E5;border-bottom:1px solid #E5E5E5;">
+    <div style="background:#F6F5F3;display:flex;flex-direction:column;justify-content:center;padding:56px 48px;">
+        <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#A68A64;margin-bottom:10px;">Omnichannel Tailoring</div>
+        <h2 style="font-family:var(--font-serif);font-size:2.2rem;margin:0 0 14px;font-weight:500;">Visit Our Stores or Book a Home Stylist</h2>
+        <p style="font-size:0.92rem;color:#666666;margin:0 0 28px;max-width:460px;">Meet a master fitter at our Delhi NCR, Mumbai, or Bengaluru ateliers—or have a stylist bring our fabric books to your home or office.</p>
+        <div>
+            <a href="<?php echo esc_url( home_url( '/measurement-guide/' ) ); ?>" style="display:inline-flex;align-items:center;justify-content:center;background:#111111;color:#FFFFFF;border:1px solid #111111;padding:13px 28px;font-size:0.75rem;font-weight:500;text-transform:uppercase;letter-spacing:0.12em;">Book Appointment</a>
+        </div>
     </div>
-    <div class="bs-review-card">
-        <div><div style="color:#F1C40F;margin-bottom:10px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p style="margin:0;">“Clean studio experience and breathable Italian linen. Best custom shirt experience online.”</p></div>
-        <strong>Vikram Nair</strong>
-    </div>
+    <div style="background:url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;min-height:360px;"></div>
 </section>
 
 <?php get_footer(); ?>
