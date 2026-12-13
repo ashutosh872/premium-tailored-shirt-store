@@ -55,7 +55,7 @@ if ( ! empty( $fabrics ) ) :
             </div>
             <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" style="color:#B89B5E; font-weight:600;">Open Tailoring Studio →</a>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:20px;">
+        <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:20px;">
             <?php foreach ( $fabrics as $f ) : ?>
                 <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" style="display:block; background:#fff; border:1px solid #E5E2DC; border-radius:6px; padding:16px;">
                     <div style="height:110px; border-radius:4px; border:1px solid #E5E2DC; background:<?php echo esc_attr( $f->color_hex ); ?>; margin-bottom:12px;"></div>
@@ -90,7 +90,7 @@ if ( ! empty( $fabrics ) ) :
             </div>
             <a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>" style="color:#B89B5E; font-weight:600;">View All Shirts →</a>
         </div>
-        <?php echo do_shortcode( '[products limit="3" columns="3" visibility="visible"]' ); ?>
+        <?php echo do_shortcode( '[products limit="3" columns="3"]' ); ?>
     </div>
 </section>
 <?php endif; ?>

@@ -9,8 +9,8 @@
 <?php wp_body_open(); ?>
 <header class="bs-header">
     <div class="bs-container bs-header-inner">
-        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="bs-logo">
-            <?php bloginfo( 'name' ); ?>
+        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="bs-logo" style="white-space:nowrap;">
+            Aurelia Bespoke
         </a>
         <nav class="bs-nav" aria-label="Primary Navigation">
             <?php

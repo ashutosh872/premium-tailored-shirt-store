@@ -84,10 +84,11 @@ a {
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 28px;
-  font-size: 0.92rem;
+  gap: 24px;
+  font-size: 0.85rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .bs-nav a:hover {
@@ -134,7 +135,7 @@ a {
 /* Main */
 .bs-main {
   min-height: 70vh;
-  padding: 40px 0 72px;
+  padding: 0 0 72px;
 }
 
 /* Footer */
