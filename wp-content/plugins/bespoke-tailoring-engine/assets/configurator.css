@@ -21,6 +21,10 @@
 .bte-grid-sm {
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
 }
+.bte-card, .bte-swatch, .bte-row input[type="text"], .bte-row select, .bte-meas-grid input, #bte_std_size, .bte-summary {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
 .bte-card {
   display: flex;
   flex-direction: column;

@@ -13,22 +13,22 @@ Text Domain: bespoke-shirts
 
 :root {
   --color-surface-default: #FFFFFF;
-  --color-surface-muted: #F7F7F7;
-  --color-surface-subtle: rgba(91, 91, 91, 0.05);
-  --color-surface-cream: #FAF6F0;
-  --color-surface-dark: #151515;
-  --color-ink: #151515;
-  --color-dim: #5B5B5B;
-  --color-muted: #979797;
-  --color-line: #D9D9D9;
-  --color-line-faint: rgba(91, 91, 91, 0.15);
-  --color-gold: #B27D14;
-  --color-sale: #D81820;
+  --color-surface-muted: #F6F5F3;
+  --color-surface-subtle: #F6F5F3;
+  --color-surface-cream: #F6F5F3;
+  --color-surface-dark: #111111;
+  --color-ink: #111111;
+  --color-dim: #666666;
+  --color-muted: #666666;
+  --color-line: #E5E5E5;
+  --color-line-faint: #E5E5E5;
+  --color-gold: #A68A64;
+  --color-sale: #A68A64;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: "EB Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", "EB Garamond", Georgia, serif;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; border-radius: 0px !important; box-shadow: none !important; }
 
 body {
   margin: 0;

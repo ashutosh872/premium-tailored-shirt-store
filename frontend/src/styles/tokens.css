@@ -1,0 +1,96 @@
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-stone: #F6F5F3;
+  --ink-charcoal: #111111;
+  --ink-slate: #666666;
+  --border-hairline: #E5E5E5;
+  --accent-gold: #A68A64;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--ink-charcoal);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+.uppercase-tracked {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink-charcoal);
+  color: #FFFFFF;
+  border: 1px solid var(--ink-charcoal);
+  padding: 13px 28px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.btn-primary:hover {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--ink-charcoal);
+  border: 1px solid var(--ink-charcoal);
+  padding: 13px 28px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  background: var(--ink-charcoal);
+  color: #FFFFFF;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hairline-b { border-bottom: 1px solid var(--border-hairline); }
+.hairline-t { border-top: 1px solid var(--border-hairline); }
+.hairline-all { border: 1px solid var(--border-hairline); }
