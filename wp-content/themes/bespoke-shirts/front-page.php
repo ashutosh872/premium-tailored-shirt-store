@@ -23,7 +23,7 @@
 
 <!-- 2. 2-Column Split Hero -->
 <section class="bs-hero-split">
-    <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-hero-card" style="background-image:url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1200&q=80');">
+    <a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>" class="bs-hero-card" style="background-image:url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1200&q=80');">
         <h2>The Winter Edit</h2>
         <span class="bs-hero-link">EXPLORE COLLECTION</span>
     </a>
@@ -49,7 +49,7 @@ $shirt_imgs = [
 <section class="bs-sec">
     <div class="bs-sec-head">
         <h2 class="bs-sec-title">New Releases<sup><?php echo count( $fabrics ); ?></sup></h2>
-        <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-pill-btn">VIEW ALL</a>
+        <a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>" class="bs-pill-btn">VIEW ALL</a>
     </div>
     <div class="bs-tabs" id="bs-nr-tabs">
         <button type="button" class="bs-tab active" data-filter="all" style="background:var(--color-ink);color:#fff;cursor:pointer;">ALL</button>
