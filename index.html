@@ -115,8 +115,43 @@
     <div id="bag-items" style="font-size:0.9rem;color:var(--dim);">Your bag is empty.</div>
   </aside>
 
+  <section class="sec" id="best-bits">
+    <h2 style="font-weight:400;margin:0 0 18px;">The Best Bits</h2>
+    <div style="display:grid;grid-template-columns:43fr 57fr;gap:12px;margin-bottom:12px;">
+      <a href="#studio" style="position:relative;height:340px;background:linear-gradient(to top,rgba(0,0,0,0.68),rgba(0,0,0,0.05)),url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=80') center/cover;display:flex;align-items:flex-end;padding:24px;color:#fff;"><div><small style="letter-spacing:0.12em;">BESPOKE</small><h3 style="margin:4px 0 0;">From Collar to Cuff &rarr;</h3></div></a>
+      <a href="#new-releases" style="position:relative;height:340px;background:linear-gradient(to top,rgba(0,0,0,0.68),rgba(0,0,0,0.05)),url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=80') center/cover;display:flex;align-items:flex-end;padding:24px;color:#fff;"><div><small style="letter-spacing:0.12em;">COLLECTION</small><h3 style="margin:4px 0 0;">The Executive Wardrobe &rarr;</h3></div></a>
+    </div>
+    <div style="display:grid;grid-template-columns:26fr 44fr 29fr;gap:12px;">
+      <a href="#new-releases" style="position:relative;height:320px;background:linear-gradient(to top,rgba(0,0,0,0.68),rgba(0,0,0,0.05)),url('https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80') center/cover;display:flex;align-items:flex-end;padding:24px;color:#fff;"><div><small style="letter-spacing:0.12em;">EDIT</small><h3 style="margin:4px 0 0;">The Best Dressed Guest &rarr;</h3></div></a>
+      <a href="#studio" style="position:relative;height:320px;background:linear-gradient(to top,rgba(0,0,0,0.68),rgba(0,0,0,0.05)),url('https://images.unsplash.com/photo-1589310243389-96a5483213a8?auto=format&fit=crop&w=900&q=80') center/cover;display:flex;align-items:flex-end;padding:24px;color:#fff;"><div><small style="letter-spacing:0.12em;">LIMITED EDITION</small><h3 style="margin:4px 0 0;">Egyptian Giza Poplin &rarr;</h3></div></a>
+      <a href="#studio" style="position:relative;height:320px;background:linear-gradient(to top,rgba(0,0,0,0.68),rgba(0,0,0,0.05)),url('https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=700&q=80') center/cover;display:flex;align-items:flex-end;padding:24px;color:#fff;"><div><small style="letter-spacing:0.12em;">FIT GUIDE</small><h3 style="margin:4px 0 0;">5 Common Fit Mistakes &rarr;</h3></div></a>
+    </div>
+  </section>
+
+  <section style="display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:32px 24px;text-align:center;">
+    <div style="padding:28px 16px;border-right:1px solid var(--line);"><strong style="display:block;font-size:1.7rem;font-weight:500;">4.8 &#9733;</strong><span style="font-size:0.85rem;color:var(--dim);">2k+ Google Ratings</span></div>
+    <div style="padding:28px 16px;border-right:1px solid var(--line);"><strong style="display:block;font-size:1.7rem;font-weight:500;">150+</strong><span style="font-size:0.85rem;color:var(--dim);">Cities Shipped</span></div>
+    <div style="padding:28px 16px;border-right:1px solid var(--line);"><strong style="display:block;font-size:1.7rem;font-weight:500;">2 Million+</strong><span style="font-size:0.85rem;color:var(--dim);">Garments Produced</span></div>
+    <div style="padding:28px 16px;"><strong style="display:block;font-size:1.7rem;font-weight:500;">100%</strong><span style="font-size:0.85rem;color:var(--dim);">Fit Guarantee</span></div>
+  </section>
+
   <footer class="footer">
-    <div style="max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div style="max-width:1440px;margin:0 auto 36px;display:grid;grid-template-columns:380px 1fr;gap:48px;">
+      <div>
+        <h3 style="font-size:1.5rem;font-weight:400;margin:0 0 8px;">Be First in Line</h3>
+        <p style="color:#B5B5B5;font-size:0.88rem;margin:0 0 16px;">Early access to new drops, fabric stories and store openings.</p>
+        <form onsubmit="event.preventDefault();alert('Subscribed!');" style="display:flex;border-bottom:1px solid rgba(255,255,255,0.35);padding-bottom:8px;">
+          <input type="email" placeholder="Your Email Address" required style="background:transparent;border:none;color:#fff;flex:1;outline:none;">
+          <button type="submit" style="background:none;border:none;color:#fff;letter-spacing:0.1em;cursor:pointer;">JOIN</button>
+        </form>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;font-size:0.88rem;">
+        <div><h4 style="color:#979797;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;margin:0 0 12px;">Shop</h4><a href="#new-releases" style="display:block;margin-bottom:8px;">New Arrivals</a><a href="#studio" style="display:block;">Custom Made</a></div>
+        <div><h4 style="color:#979797;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;margin:0 0 12px;">Help</h4><a href="#studio" style="display:block;margin-bottom:8px;">Fit Guide</a><a href="#best-bits" style="display:block;">Alterations</a></div>
+        <div><h4 style="color:#979797;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;margin:0 0 12px;">About</h4><a href="https://github.com/ashutosh872/premium-tailored-shirt-store" style="display:block;">GitHub Source</a></div>
+      </div>
+    </div>
+    <div style="max-width:1440px;margin:0 auto;padding-top:20px;border-top:1px solid rgba(255,255,255,0.18);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;">
       <div style="font-weight:600;letter-spacing:0.14em;">AURELIA BESPOKE</div>
       <div style="color:#979797;font-size:0.85rem;">Interactive Client Demo &middot; Full WordPress + WooCommerce + Razorpay + Shiprocket in repo</div>
     </div>
