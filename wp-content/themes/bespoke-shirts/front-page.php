@@ -36,28 +36,31 @@
 <!-- 3. New Releases Carousel Grid -->
 <?php
 global $wpdb;
-$fabrics = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}bespoke_fabrics WHERE active = 1 ORDER BY id ASC LIMIT 4" );
+$fabrics = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}bespoke_fabrics WHERE active = 1 ORDER BY id ASC" );
 $shirt_imgs = [
     'https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=600&q=80',
     'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80',
     'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80',
     'https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1589310243389-96a5483213a8?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80',
 ];
 ?>
 <section class="bs-sec">
     <div class="bs-sec-head">
-        <h2 class="bs-sec-title">New Releases<sup>185</sup></h2>
+        <h2 class="bs-sec-title">New Releases<sup><?php echo count( $fabrics ); ?></sup></h2>
         <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-pill-btn">VIEW ALL</a>
     </div>
-    <div class="bs-tabs">
-        <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-tab active">ALL</a>
-        <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-tab">SHIRTS</a>
-        <a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>" class="bs-tab">READY-MADE</a>
-        <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-tab">LINEN</a>
+    <div class="bs-tabs" id="bs-nr-tabs">
+        <button type="button" class="bs-tab active" data-filter="all" style="background:var(--color-ink);color:#fff;cursor:pointer;">ALL</button>
+        <button type="button" class="bs-tab" data-filter="poplin" style="background:#fff;cursor:pointer;">POPLIN</button>
+        <button type="button" class="bs-tab" data-filter="oxford" style="background:#fff;cursor:pointer;">OXFORD</button>
+        <button type="button" class="bs-tab" data-filter="twill" style="background:#fff;cursor:pointer;">TWILL</button>
+        <button type="button" class="bs-tab" data-filter="linen" style="background:#fff;cursor:pointer;">LINEN</button>
     </div>
-    <div class="bs-rail">
+    <div class="bs-rail" id="bs-nr-rail">
         <?php foreach ( $fabrics as $i => $f ) : ?>
-            <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-pcard">
+            <a href="<?php echo esc_url( home_url( '/custom-tailoring/' ) ); ?>" class="bs-pcard" data-weave="<?php echo esc_attr( strtolower( $f->weave ) ); ?>">
                 <div class="bs-pcard-img">
                     <span class="bs-badge-new">New</span>
                     <img src="<?php echo esc_url( $shirt_imgs[ $i % count( $shirt_imgs ) ] ); ?>" alt="<?php echo esc_attr( $f->name ); ?>">
@@ -73,6 +76,28 @@ $shirt_imgs = [
         <?php endforeach; ?>
     </div>
 </section>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const tabs = document.querySelectorAll('#bs-nr-tabs .bs-tab');
+  const cards = document.querySelectorAll('#bs-nr-rail .bs-pcard');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', function() {
+      const f = this.dataset.filter;
+      tabs.forEach(t => {
+        t.classList.remove('active');
+        t.style.background = '#fff';
+        t.style.color = '#151515';
+      });
+      this.classList.add('active');
+      this.style.background = '#151515';
+      this.style.color = '#fff';
+      cards.forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.weave === f) ? 'flex' : 'none';
+      });
+    });
+  });
+});
+</script>
 
 <!-- 4. Custom Made 50/50 Split Banner -->
 <section class="bs-split-banner">
