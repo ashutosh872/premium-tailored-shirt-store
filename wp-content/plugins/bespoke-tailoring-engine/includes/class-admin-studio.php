@@ -43,6 +43,12 @@ class BTE_Admin_Studio {
                     'active'    => 1,
                 ] );
                 echo '<div class="notice notice-success"><p>Fabric added.</p></div>';
+            } elseif ( isset( $_POST['bte_update_fabric'] ) ) {
+                $wpdb->update( $fabrics_table, [
+                    'name'  => sanitize_text_field( $_POST['name'] ),
+                    'price' => floatval( $_POST['price'] ),
+                ], [ 'id' => intval( $_POST['fabric_id'] ) ] );
+                echo '<div class="notice notice-success"><p>Fabric updated.</p></div>';
             } elseif ( isset( $_POST['bte_delete_fabric'] ) ) {
                 $wpdb->delete( $fabrics_table, [ 'id' => intval( $_POST['fabric_id'] ) ] );
                 echo '<div class="notice notice-success"><p>Fabric removed.</p></div>';
@@ -86,9 +92,12 @@ class BTE_Admin_Studio {
             foreach ( $fabrics as $f ) {
                 echo '<tr><td><span style="display:inline-block;width:24px;height:24px;border:1px solid #ccc;background:' . esc_attr( $f->color_hex ) . '"></span></td>';
                 echo '<td>' . esc_html( $f->name ) . '</td><td>' . esc_html( $f->sku ) . '</td><td>' . esc_html( $f->weave ) . '</td><td>' . esc_html( $f->pattern ) . '</td><td>₹' . esc_html( number_format( (float) $f->price, 2 ) ) . '</td>';
-                echo '<td><form method="post" style="display:inline;">';
+                echo '<td><form method="post" style="display:inline-flex;gap:6px;align-items:center;">';
                 wp_nonce_field( 'bte_studio_action' );
                 echo '<input type="hidden" name="fabric_id" value="' . esc_attr( $f->id ) . '">';
+                echo '<input type="text" name="name" value="' . esc_attr( $f->name ) . '" style="width:160px;">';
+                echo '<input type="number" step="0.01" name="price" value="' . esc_attr( $f->price ) . '" style="width:90px;">';
+                echo '<button type="submit" name="bte_update_fabric" class="button button-small button-primary">Save</button>';
                 echo '<button type="submit" name="bte_delete_fabric" class="button button-small">Delete</button></form></td></tr>';
             }
             echo '</tbody></table>';
